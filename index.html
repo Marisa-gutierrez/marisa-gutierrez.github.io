@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marisa Gutiérrez — QA Automation Engineer</title>
+<meta name="description" content="Marisa Gutiérrez, QA Automation Engineer especializada en automatización E2E para web y mobile con Python, Playwright, TypeScript y BDD.">
+<meta name="author" content="Marisa Gutiérrez">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marisa Gutiérrez — QA Automation Engineer">
+<meta property="og:description" content="Automatización E2E para web y mobile con Python, Playwright, TypeScript y BDD.">
+<meta name="theme-color" content="#754E52">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23754E52'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23F3EEE8'%3EMG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3EEE8;--bg2:#EBE4DC;--ink:#302B2A;--ink2:#6A605E;--bur:#754E52;--burd:#573B3E;--taupe:#A98583;--line:#D8CCC5;--block:#754E52;--onblock:#F3EEE8;--onblock2:#E8DAD6;
+--serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+--pad:clamp(20px,4vw,48px);--gap:clamp(16px,2.6vw,40px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241D1E;--bg2:#302426;--ink:#EEE7E1;--ink2:#BDAEAA;--bur:#C09A9D;--burd:#9A6A6E;--taupe:#9A6A6E;--line:#49383A;--block:#573B3E;--onblock:#EEE7E1;--onblock2:#CDBDB9}}
+:root[data-theme="dark"]{--bg:#241D1E;--bg2:#302426;--ink:#EEE7E1;--ink2:#BDAEAA;--bur:#C09A9D;--burd:#9A6A6E;--taupe:#9A6A6E;--line:#49383A;--block:#573B3E;--onblock:#EEE7E1;--onblock2:#CDBDB9}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(88px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);transition:background .4s,color .4s;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--bur);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.lbl{font:600 .72rem/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--bur)}
+.sec{padding:clamp(64px,9vw,116px) 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.grid>:first-child{grid-column:1/4}.grid>:last-child{grid-column:4/-1}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.08;max-width:18ch}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);transition:background .4s}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;flex-wrap:wrap}
+.mark{font:500 1.15rem var(--serif);text-decoration:none;color:var(--bur)}
+nav ul{display:flex;gap:clamp(14px,2.4vw,30px);list-style:none;margin:0;padding:0}
+nav a{font-size:.86rem;text-decoration:none;color:var(--ink2);padding:6px 0;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+nav a:hover,nav a.on{color:var(--bur);border-color:var(--bur)}
+.tools{display:flex;gap:14px;align-items:center;font-size:.8rem}
+.tools button{background:none;border:0;color:var(--ink2);font:inherit;cursor:pointer;padding:6px 2px;transition:color .25s}
+.tools button:hover,.tools [aria-pressed="true"]{color:var(--bur)}
+.tools [aria-pressed="true"]{font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.tools .ic{display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:50%}
+.ic svg{display:block;animation:ico .45s ease}
+.tools i{width:1px;height:12px;background:var(--line)}
+@media(max-width:820px){.nav{padding-top:6px}nav{order:3;width:calc(100% + 2*var(--pad));overflow-x:auto;margin:0 calc(-1*var(--pad));padding:0 var(--pad)}nav ul{width:max-content;gap:22px}}
+
+/* hero */
+.hero{min-height:calc(100svh - 100px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:stretch;padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(40px,6vw,72px)}
+.hero .l{grid-column:1/8;padding:clamp(20px,4vw,48px) 0 0;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.hero h1{font-size:clamp(3rem,9vw,7.6rem);line-height:.9;letter-spacing:-.035em;font-weight:300;margin-top:clamp(24px,5vw,56px)}
+.hero h1 b{display:block;font-weight:500;color:var(--bur)}
+.hero h1 em{display:block;font-style:normal;font-size:.36em;line-height:1.1;letter-spacing:-.01em;margin-top:.7em;font-weight:400}
+.hero .r{grid-column:8/-1;background:var(--block);color:var(--onblock);padding:clamp(28px,3.5vw,48px);display:flex;flex-direction:column;justify-content:flex-end;gap:28px;position:relative}
+.hero .r p{font:300 clamp(1.3rem,2.2vw,1.8rem)/1.3 var(--serif);margin:0;max-width:24ch}
+.hero .r small{font:500 .82rem/1.8 var(--sans);letter-spacing:.06em;color:var(--onblock2);border-top:1px solid color-mix(in srgb,var(--onblock) 30%,transparent);padding-top:16px}
+.down{font-size:.9rem;color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--taupe);align-self:flex-start;padding-bottom:2px;transition:color .25s}
+.down:hover{color:var(--bur)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--bur);color:var(--bg);text-decoration:none;font:600 .9rem var(--sans);letter-spacing:.02em;padding:12px 22px;border-radius:999px;transition:background .25s,transform .25s}
+.btn:hover{background:var(--burd);transform:translateY(-2px)}
+.btn span{transition:transform .25s}.btn:hover span{transform:translateY(2px)}
+@media(max-width:820px){.hero{display:block;min-height:0;padding-top:8px}.hero .l{padding:24px 0 32px}.hero .r{min-height:220px}}
+
+/* about */
+.about p{font:300 clamp(1.15rem,1.9vw,1.5rem)/1.5 var(--serif);margin:0 0 clamp(36px,5vw,64px);max-width:36em}
+.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.stack div{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:12px;padding:18px 0;border-top:1px solid var(--line)}
+.stack dt{margin:0;padding-top:.35em}
+.stack dd{margin:0;font:400 1.15rem/1.5 var(--serif)}
+.stack dd span+span::before{content:" / ";color:var(--taupe)}
+.stack div:last-child{grid-column:1/-1}
+@media(max-width:1000px){.stack{grid-template-columns:1fr}}
+@media(max-width:820px){.grid{display:block}.grid>*+*{margin-top:28px}}
+
+/* experience */
+.exp{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding:36px 0 40px}
+.exp>.n{grid-column:1/4}.exp>:nth-child(2){grid-column:4/10}.exp>.meta{grid-column:10/-1}
+.exp:first-of-type{border-top-color:var(--bur)}
+.exp .n{font:300 clamp(2.4rem,5vw,4rem)/1 var(--serif);color:var(--taupe)}
+.exp h3{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.1}
+.exp .role{margin:.5rem 0 0;color:var(--bur);font-weight:600;font-size:.98rem}
+.exp .desc{margin:14px 0 0;max-width:52ch;color:var(--ink)}
+.exp .meta{font-size:.88rem;color:var(--ink2);line-height:1.7}
+.exp .meta .lbl{display:block;margin-bottom:8px}
+.exp .meta p{margin:0 0 20px}
+.more{margin-top:16px;background:none;border:0;padding:4px 0;font:600 .86rem var(--sans);color:var(--bur);cursor:pointer;border-bottom:1px solid var(--taupe)}
+.det{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s ease,visibility 0s .4s}
+.det.open{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.det>div{overflow:hidden}
+.det ul{margin:16px 0 0;padding:0 0 0 1.1em;max-width:52ch;color:var(--ink2);font-size:.98rem}
+.det li{margin-bottom:8px}
+.det li::marker{color:var(--taupe)}
+@media(max-width:820px){.exp{grid-template-columns:3rem minmax(0,1fr);column-gap:16px}.exp>.n{grid-column:1}.exp>:nth-child(2),.exp>.meta{grid-column:2}}
+
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:baseline;padding:26px 0;border-top:1px solid var(--line)}
+.proj>.n{grid-column:1/4}.proj>:nth-child(2){grid-column:4/10}.proj>:nth-child(3){grid-column:10/-1}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj .n{font:300 1.6rem var(--serif);color:var(--taupe)}
+.proj h3{font-size:clamp(1.4rem,2.6vw,2rem)}
+.proj .d{margin:6px 0 0;color:var(--ink2);font-size:.95rem;max-width:56ch}
+.proj .t{margin:6px 0 0;font-size:.8rem;color:var(--ink2);letter-spacing:.04em}
+.proj .s{font-size:.86rem;color:var(--ink2);font-style:italic;font-family:var(--serif)}
+.proj .lk{display:flex;gap:16px;font-size:.88rem;font-weight:600}
+.proj .lk a{color:var(--bur)}
+@media(max-width:820px){.proj{grid-template-columns:3rem minmax(0,1fr);column-gap:16px}.proj>.n{grid-column:1}.proj>:nth-child(2),.proj>:nth-child(3){grid-column:2}.proj>:nth-child(3){margin-top:8px}}
+
+/* contact */
+.contact{background:var(--block);color:var(--onblock);border-top:0;transition:background .4s}
+.contact .lbl{color:var(--onblock2)}
+.contact h2{font-size:clamp(3rem,9vw,7rem);line-height:.95;max-width:none;font-weight:300}
+.contact p.in{font:300 clamp(1.1rem,2vw,1.4rem)/1.45 var(--serif);max-width:32em;margin:28px 0 48px;color:var(--onblock2)}
+.cl{list-style:none;margin:0;padding:0;max-width:640px}
+.cl li{border-top:1px solid color-mix(in srgb,var(--onblock) 28%,transparent)}
+.cl li:last-child{border-bottom:1px solid color-mix(in srgb,var(--onblock) 28%,transparent)}
+.cl a,.cl span.ph{display:flex;justify-content:space-between;gap:16px;padding:16px 0;text-decoration:none;font:400 1.25rem var(--serif);transition:padding .3s,color .3s}
+.cl a:hover{padding-left:10px}
+.cl a:focus-visible{outline-color:var(--onblock)}
+.cl small{font:500 .78rem var(--sans);color:var(--onblock2);align-self:center;letter-spacing:.04em}
+.cl .ph{color:var(--onblock2)}
+footer{padding:28px 0 36px;font-size:.8rem;color:var(--ink2)}
+
+/* motion */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.hero h1,.hero .r{animation:up .9s ease both}.hero .r{animation-delay:.15s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes ico{from{opacity:0;transform:rotate(-35deg) scale(.8)}}
+html.tt *,html.tt *::before,html.tt *::after{transition:background-color .35s ease,color .35s ease,border-color .35s ease!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="mark" href="#inicio" aria-label="Marisa Gutiérrez">MG</a>
+  <nav id="nav" aria-label="Principal"></nav>
+  <div class="tools">
+    <div role="group" aria-label="Idioma / Language" style="display:flex;gap:8px;align-items:center">
+      <button data-lang="es" aria-pressed="true">ES</button><i aria-hidden="true"></i><button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button id="theme" class="ic" aria-label="Cambiar a modo oscuro"></button>
+  </div>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+/* ============ CONTENT (edita aquí) ============ */
+// Enlaces: rellena url con el valor real. Mientras esté vacío, ese enlace no aparece.
+const LINKS = {
+  email:    { url: "mailto:marisaguty@outlook.com" },
+  linkedin: { url: "https://www.linkedin.com/in/marisa-gutierrez/" },
+  github:   { url: "" }, // ej. "https://github.com/..."
+  // Los CV son los PDF que están en la misma carpeta que este index.html.
+  // Para actualizar tu CV, sube el PDF nuevo con el mismo nombre.
+  // GitHub: mientras url esté vacío, no se muestra en la web.
+  cv: { // un CV por idioma; la web ofrece el que corresponde al idioma elegido
+    es: { url: "Marisa_Gutierrez_CV.pdf",    file: "Marisa_Gutierrez_CV.pdf" },
+    en: { url: "Marisa_Gutierrez_CV_EN.pdf", file: "Marisa_Gutierrez_CV_EN.pdf" }
+  }
+};
+
+const STACK = [
+  { k: "automation", items: ["Playwright","Selenium","Cypress","WebdriverIO","Appium"] },
+  { k: "languages",  items: ["Python","TypeScript","JavaScript"] },
+  { k: "testing",    items: ["BDD","Behave","Postman","k6"] },
+  { k: "tools",      items: ["Jenkins","Git","GitHub","Jira","Grafana","BrowserStack"] },
+  { k: "ai",         items: ["AI-assisted Testing"] }
+];
+
+const EXPERIENCE = [
+  { id:"bluemedlar", company:"Bluemedlar", tech:["Python","Playwright","BDD","Jenkins"],
+    es:{ role:"QA Automation Engineer", dates:"Oct 2025 — Actualmente",
+      desc:"Automatización E2E con Python y Playwright en un proyecto de Air Traffic Management (ATM), con enfoque BDD.",
+      more:["Desarrollo de tests E2E en Python con Playwright aplicando BDD.","Análisis y depuración de fallos en ejecuciones CI/CD con Jenkins.","Diseño de escenarios BDD para validar flujos críticos en un entorno Agile."]},
+    en:{ role:"QA Automation Engineer", dates:"Oct 2025 — Present",
+      desc:"E2E automation with Python and Playwright on an Air Traffic Management (ATM) project, following a BDD approach.",
+      more:["Developing E2E tests in Python with Playwright, using BDD.","Analysing and debugging failures in Jenkins CI/CD runs.","Designing BDD scenarios to validate critical flows in an Agile environment."]}},
+  { id:"aszendit", company:"Aszendit", tech:["WebdriverIO","TypeScript","Appium","Selenium","Behave"],
+    es:{ role:"QA Automation Engineer", dates:"Ago 2024 — Oct 2025",
+      desc:"Automatización de pruebas web y mobile para clientes como Sanitas y Telefónica.",
+      more:["Participación en la migración de UFT a WebdriverIO.","Desarrollo de frameworks E2E en TypeScript para web y apps móviles (iOS/Android) con Appium y BrowserStack.","Automatización en Python con Selenium, Appium y Behave (BDD).","Elaboración de planes de prueba y validaciones post-deploy."]},
+    en:{ role:"QA Automation Engineer", dates:"Aug 2024 — Oct 2025",
+      desc:"Web and mobile test automation for clients including Sanitas and Telefónica.",
+      more:["Contributed to the migration from UFT to WebdriverIO.","Built E2E frameworks in TypeScript for web and mobile apps (iOS/Android) with Appium and BrowserStack.","Automated tests in Python with Selenium, Appium and Behave (BDD).","Wrote test plans and post-deploy validations."]}},
+  { id:"asafe", company:"A-Safe Digital", tech:["Playwright","Cypress","TypeScript","Postman","k6"],
+    es:{ role:"Junior QA Tester Automation", dates:"Ene 2023 — Ago 2024",
+      desc:"Automatización E2E en proyectos de e-commerce y CRM. Responsable de la migración de Cypress a Playwright.",
+      more:["Desarrollo de tests E2E en TypeScript desde cero, aplicando Page Object Model.","Validación de APIs REST con Postman.","Pruebas de rendimiento con k6 y análisis de métricas en Grafana.","Integración en pipelines CI/CD y ejecución en entornos staging, en equipos Agile/Scrum con Jira."]},
+    en:{ role:"Junior QA Tester Automation", dates:"Jan 2023 — Aug 2024",
+      desc:"E2E automation on e-commerce and CRM projects. Owned the migration from Cypress to Playwright.",
+      more:["Wrote E2E tests in TypeScript from scratch using the Page Object Model.","Validated REST APIs with Postman.","Ran k6 performance tests and analysed metrics in Grafana.","Integrated tests into CI/CD pipelines and ran them in staging, working in Agile/Scrum teams with Jira."]}}
+];
+
+// link/demo: añade URL real cuando exista; vacío = "Próximamente"
+const PROJECTS = [
+  { id:"e2e", github:"", demo:"", tech:[],
+    es:{ title:"E2E Automation Framework", desc:"" }, en:{ title:"E2E Automation Framework", desc:"" }},
+  { id:"api", github:"", demo:"", tech:[],
+    es:{ title:"API Testing Project", desc:"" }, en:{ title:"API Testing Project", desc:"" }}
+];
+
+const I18N = {
+  es:{ nav:["Inicio","Sobre mí","Experiencia","Proyectos","Contacto"],
+    sec:["00 / Inicio","01 / Sobre mí + Stack","02 / Experiencia","03 / Proyectos","04 / Contacto"],
+    name:["Marisa","Gutiérrez"], role:"QA Automation Engineer.",
+    heroStack:"Python / Playwright / TypeScript / E2E / BDD",
+    tagline:"Automatización, calidad y tecnología para construir software más fiable.",
+    seeExp:"Ver experiencia ↓",
+    about:"Me dedico a que el software llegue a producción con confianza. Desde 2023 automatizo pruebas E2E en proyectos muy distintos: e-commerce, CRM, apps de salud y telecomunicaciones y, hoy, un sistema de gestión del tráfico aéreo, donde la fiabilidad lo es todo. Lo que más disfruto es entender por qué falla algo, no solo detectar que falla, y construir tests que el equipo pueda mantener y en los que pueda confiar. He sido responsable de migrar un proyecto de Cypress a Playwright, he participado en la migración de UFT a WebdriverIO y uso la IA como una herramienta más para escribir, revisar y depurar pruebas.",
+    aboutH:"Perfil", stackH:"Stack",
+    groups:{automation:"Automation",languages:"Lenguajes",testing:"Testing",tools:"Herramientas",ai:"AI & Testing"},
+    expH:"Dónde he trabajado", more:"Ver más +", less:"Ver menos −", stk:"Tecnologías",
+    projH:"Proyectos", soon:"Próximamente", gh:"GitHub", demo:"Demo",
+    cH:"¿Hablamos?", cP:"Siempre me apetece hablar de automatización y calidad. Si quieres contactar conmigo, aquí me tienes.",
+    links:{email:"Email",linkedin:"LinkedIn",github:"GitHub",cv:"Descargar CV"}, pend:"pendiente",
+    themeL:"Oscuro", themeD:"Claro", ariaL:"Cambiar a modo oscuro",ariaD:"Cambiar a modo claro"},
+  en:{ nav:["Home","About","Experience","Projects","Contact"],
+    sec:["00 / Home","01 / About + Stack","02 / Experience","03 / Projects","04 / Contact"],
+    name:["Marisa","Gutiérrez"], role:"QA Automation Engineer.",
+    heroStack:"Python / Playwright / TypeScript / E2E / BDD",
+    tagline:"Automation, quality and technology to build more reliable software.",
+    seeExp:"See experience ↓",
+    about:"I help software reach production with confidence. Since 2023 I've automated E2E tests across very different projects: e-commerce, CRM, healthcare and telecom apps and, today, an air traffic management system, where reliability is everything. What I enjoy most is understanding why something fails, not just spotting that it does, and building tests the team can maintain and trust. I owned a migration from Cypress to Playwright, contributed to a move from UFT to WebdriverIO, and use AI as one more tool to write, review and debug tests.",
+    aboutH:"Profile", stackH:"Stack",
+    groups:{automation:"Automation",languages:"Languages",testing:"Testing",tools:"Tools",ai:"AI & Testing"},
+    expH:"Where I've worked", more:"See more +", less:"See less −", stk:"Technologies",
+    projH:"Projects", soon:"Coming soon", gh:"GitHub", demo:"Demo",
+    cH:"Let's talk?", cP:"I always enjoy talking about automation and quality. If you'd like to get in touch, here's where to find me.",
+    links:{email:"Email",linkedin:"LinkedIn",github:"GitHub",cv:"Download CV"}, pend:"to be added",
+    themeL:"Dark", themeD:"Light", ariaL:"Switch to dark mode",ariaD:"Switch to light mode"}
+};
+
+/* ============ COMPONENTS ============ */
+const IDS = ["inicio","sobre-mi","experiencia","proyectos","contacto"];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slash = a => a.map(x => `<span>${esc(x)}</span>`).join("");
+
+const Hero = t => `
+<section id="inicio" aria-labelledby="h-hero"><div class="wrap hero">
+  <div class="l">
+    <div class="lbl">${t.sec[0]}</div>
+    <h1 id="h-hero">${t.name[0]}<b>${t.name[1]}</b><em>${t.role}</em></h1>
+    <div class="ctas">
+      ${CV().url?`<a class="btn" href="${esc(CV().url)}" download="${esc(CV().file)}">${t.links.cv}<span aria-hidden="true">↓</span></a>`:""}
+      <a class="down" href="#experiencia">${t.seeExp}</a>
+    </div>
+  </div>
+  <div class="r"><p>${t.tagline}</p><small>${t.heroStack}</small></div>
+</div></section>`;
+
+const About = t => `
+<section id="sobre-mi" class="sec" aria-labelledby="h-about"><div class="wrap grid">
+  <div><div class="lbl">${t.sec[1]}</div></div>
+  <div class="about rv">
+    <h2 id="h-about" class="sr" style="position:absolute;left:-9999px">${t.aboutH}</h2>
+    <p>${t.about}</p>
+    <dl class="stack" aria-label="${t.stackH}">${STACK.map(g=>`<div><dt class="lbl">${t.groups[g.k]}</dt><dd>${slash(g.items)}</dd></div>`).join("")}</dl>
+  </div>
+</div></section>`;
+
+const Experience = (t,l) => `
+<section id="experiencia" class="sec" aria-labelledby="h-exp"><div class="wrap">
+  <div class="grid" style="margin-bottom:clamp(36px,6vw,72px)"><div class="lbl">${t.sec[2]}</div><h2 id="h-exp">${t.expH}</h2></div>
+  ${EXPERIENCE.map((e,i)=>{const d=e[l];return `
+  <article class="exp rv">
+    <div class="n" aria-hidden="true">0${i+1}</div>
+    <div>
+      <h3>${esc(e.company)}</h3>
+      <p class="role">${d.role}</p>
+      <p class="desc">${d.desc}</p>
+      <div class="det" id="det-${e.id}"><div><ul>${d.more.map(m=>`<li>${m}</li>`).join("")}</ul></div></div>
+      <button class="more" aria-expanded="false" aria-controls="det-${e.id}" data-more="${e.id}">${t.more}</button>
+    </div>
+    <div class="meta"><p>${d.dates}</p><span class="lbl">${t.stk}</span>${e.tech.join(" / ")}</div>
+  </article>`}).join("")}
+</div></section>`;
+
+const Projects = (t,l) => `
+<section id="proyectos" class="sec" aria-labelledby="h-proj"><div class="wrap">
+  <div class="grid" style="margin-bottom:clamp(32px,5vw,56px)"><div class="lbl">${t.sec[3]}</div><h2 id="h-proj">${t.projH}</h2></div>
+  ${PROJECTS.map((p,i)=>{const d=p[l];const has=p.github||p.demo;return `
+  <article class="proj rv">
+    <div class="n" aria-hidden="true">0${i+1}</div>
+    <div><h3>${esc(d.title)}</h3>${d.desc?`<p class="d">${esc(d.desc)}</p>`:""}${p.tech.length?`<p class="t">${p.tech.join(" / ")}</p>`:""}</div>
+    ${has?`<div class="lk">${p.github?`<a href="${esc(p.github)}" target="_blank" rel="noopener">${t.gh}</a>`:""}${p.demo?`<a href="${esc(p.demo)}" target="_blank" rel="noopener">${t.demo}</a>`:""}</div>`:`<div class="s">${t.soon}</div>`}
+  </article>`}).join("")}
+</div></section>`;
+
+const Contact = t => `
+<section id="contacto" class="sec contact" aria-labelledby="h-c"><div class="wrap grid">
+  <div><div class="lbl">${t.sec[4]}</div></div>
+  <div>
+  <h2 id="h-c">${t.cH}</h2>
+  <p class="in">${t.cP}</p>
+  <ul class="cl">${["email","linkedin","github","cv"].map(k=>{const L=k==="cv"?CV():LINKS[k],u=L.url;const ext=k==="linkedin"||k==="github";
+    return u?`<li><a href="${esc(u)}"${ext?' target="_blank" rel="noopener"':""}${k==="cv"?` download="${esc(L.file)}"`:""}>${t.links[k]}<small>${k==="cv"?"↓":"↗"}</small></a></li>`:""}).join("")}</ul>
+  </div>
+</div></section>`;
+
+/* ============ APP ============ */
+let lang = "es";
+const CV = () => LINKS.cv[lang].url ? LINKS.cv[lang] : LINKS.cv.es;
+const $ = s => document.querySelector(s);
+const open = new Set();
+
+function render(){
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.querySelector('meta[name="description"]').content = lang==="es" ? "Marisa Gutiérrez, QA Automation Engineer especializada en automatización E2E para web y mobile con Python, Playwright, TypeScript y BDD." : "Marisa Gutiérrez, QA Automation Engineer specialising in E2E automation for web and mobile with Python, Playwright, TypeScript and BDD.";
+  document.title = lang==="es" ? "Marisa Gutiérrez — QA Automation Engineer" : "Marisa Gutiérrez — QA Automation Engineer";
+  $("#nav").innerHTML = `<ul>${IDS.map((id,i)=>`<li><a href="#${id}">${t.nav[i]}</a></li>`).join("")}</ul>`;
+  $("#app").innerHTML = Hero(t)+About(t)+Experience(t,lang)+Projects(t,lang)+Contact(t);
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  $("#foot").textContent = `© ${new Date().getFullYear()} Marisa Gutiérrez`;
+  syncTheme();
+  open.forEach(id=>toggle(id,true));
+  observe();
+}
+function toggle(id,force){
+  const d=$("#det-"+id), b=document.querySelector(`[data-more="${id}"]`), t=I18N[lang];
+  const o = force ?? !d.classList.contains("open");
+  d.classList.toggle("open",o); b.setAttribute("aria-expanded",o); b.textContent=o?t.less:t.more;
+  o?open.add(id):open.delete(id);
+}
+function observe(){
+  const els=document.querySelectorAll(".rv");
+  if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+  els.forEach(e=>io.observe(e));
+}
+function curTheme(){const a=document.documentElement.dataset.theme;return a}
+const SV=p=>`<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${p}</svg>`;
+const SUN=SV('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>');
+const MOON=SV('<path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/>');
+function syncTheme(){const t=I18N[lang],dk=curTheme()==="dark",b=$("#theme"),k=dk?"moon":"sun";if(b.dataset.k!==k){b.innerHTML=dk?MOON:SUN;b.dataset.k=k}b.setAttribute("aria-label",dk?t.ariaD:t.ariaL)}
+
+document.addEventListener("click",e=>{
+  const m=e.target.closest("[data-more]"); if(m) toggle(m.dataset.more);
+  const l=e.target.closest("[data-lang]"); if(l&&l.dataset.lang!==lang){lang=l.dataset.lang;try{localStorage.setItem("lang",lang)}catch(_){}render()}
+});
+$("#theme").addEventListener("click",()=>{
+  const n=curTheme()==="dark"?"light":"dark",rt=document.documentElement;if(!matchMedia("(prefers-reduced-motion:reduce)").matches){rt.classList.add("tt");setTimeout(()=>rt.classList.remove("tt"),500)}
+  document.documentElement.dataset.theme=n; try{localStorage.setItem("theme",n)}catch(_){}; syncTheme();
+});
+// CV incrustados → enlaces de descarga (Blob), solo si no hay una ruta puesta a mano
+["es","en"].forEach(k=>{const el=document.getElementById("cv-pdf-"+k);if(LINKS.cv[k].url||!el)return;try{
+  const b=atob(el.textContent.trim()),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
+  LINKS.cv[k].url=URL.createObjectURL(new Blob([a],{type:"application/pdf"}));}catch(_){}});
+// initial state: Spanish + light by default; remember earlier choices
+try{const sl=localStorage.getItem("lang");if(sl==="en"||sl==="es")lang=sl;const st=localStorage.getItem("theme");if(st)document.documentElement.dataset.theme=st}catch(_){}
+render();
+</script>
+</body>
+</html>
